@@ -1,30 +1,42 @@
 #include <stdio.h>
 #include <string.h>
 
-int main() {
+#define TAM 5
 
-    char opcion[20];
+int main(void) {
+    int vector[TAM];
+    int i, pos;
+    char respuesta[20];
 
-    do {
+    for (i = 0; i < TAM; i++) {
+        if (scanf("%d", &vector[i]) != 1) return 1;
+    }
 
-        printf("\nIngrese 'continuar' o 'finalizar': ");
-        scanf("%s", opcion);
+    while (1) {
+        if (scanf("%d", &pos) != 1) return 1;
 
-        if(strcmp(opcion, "continuar") == 0) {
-
-            printf("El programa continua...\n");
-
-        } else if(strcmp(opcion, "finalizar") == 0) {
-
-            printf("Finalizando programa...\n");
-
+        if (pos >= 1 && pos <= TAM) {
+            printf("%d\n", vector[pos - 1]);
+            if (scanf("%d", &vector[pos - 1]) != 1) return 1;
         } else {
-
-            printf("ERROR: opcion invalida.\n");
-
+            printf("ERROR\n");
         }
 
-    } while(strcmp(opcion, "finalizar") != 0);
+        for (i = 0; i < TAM; i++) {
+            printf("%d\n", vector[i]);
+        }
+
+        do {
+            if (scanf("%19s", respuesta) != 1) return 1;
+
+            if (strcmp(respuesta, "continuar") != 0 && strcmp(respuesta, "finalizar") != 0) {
+                printf("ERROR\n");
+            }
+        } while (strcmp(respuesta, "continuar") != 0 && strcmp(respuesta, "finalizar") != 0);
+
+        if (strcmp(respuesta, "finalizar") == 0) break;
+    }
 
     return 0;
 }
+
